@@ -1,0 +1,33 @@
+:root {
+  /* Colors */
+  --color-bg: #F9F9F9;
+  --color-text: #333333;
+  --color-text-light: #888888;
+  --color-surface: #FFFFFF;
+  --color-accent: #1A1A1A;
+  --color-border: #E5E5E5;
+
+  /* Spacing */
+  --space-unit: 1rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+
+  /* Typography */
+  --font-family: 'Inter', 'Noto Sans TC', 'Noto Sans JP', sans-serif;
+  --font-size-base: 1rem;
+  --font-size-sm: 0.875rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 2rem;
+  --font-weight-thin: 100;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+}

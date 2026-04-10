@@ -1,0 +1,151 @@
+/* Checkout Base Fluid Design */
+.checkout {
+  padding: 4rem 0;
+  background-color: #fcfcfc;
+  min-height: calc(100vh - 80px);
+  width: 100%;
+}
+
+.checkout__grid {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 4rem;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+
+.checkout-section {
+  background: white;
+  padding: 2.5rem;
+  border: 1px solid #eee;
+  margin-bottom: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.checkout-section__title {
+  font-size: 1.25rem;
+  font-weight: 400;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 快速選取地址區塊優化 - 防止撐開 */
+.address-scroll-container {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  width: 100%;
+  max-width: 100%; /* 關鍵：確保不超出 */
+  box-sizing: border-box;
+  -webkit-overflow-scrolling: touch;
+}
+
+.address-mini-card {
+  flex: 0 0 260px; /* 固定寬度但允許在滾動容器內 */
+  padding: 1.25rem;
+  border: 1px solid #eee;
+  background: white;
+  cursor: pointer;
+}
+
+/* Selection Group */
+.selection-group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  width: 100%;
+}
+
+.selection-card {
+  border: 1px solid #eee;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.selection-card.active { border-color: #1a1a1a; background-color: #fafafa; }
+
+/* Order Summary */
+.checkout__summary {
+  width: 100%;
+}
+
+.checkout__summary .summary-card {
+  background: white;
+  padding: 2rem;
+  border: 1px solid #eee;
+  position: sticky;
+  top: 120px;
+}
+
+.checkout-item {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.checkout-item img {
+  width: 60px;
+  height: 80px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* RWD Adjustments */
+@media (max-width: 1024px) {
+  .checkout__grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .checkout { padding: 0; background: white; }
+  
+  .checkout-section {
+    padding: 2rem 1.25rem;
+    border: none;
+    border-bottom: 8px solid #f5f5f5;
+    margin: 0;
+  }
+
+  .address-mini-card {
+    flex: 0 0 80%; /* 手機端改為螢幕寬度的 80% */
+  }
+
+  .selection-group {
+    grid-template-columns: 1fr; /* 手機端單欄，防溢出 */
+  }
+
+  .checkout__summary .summary-card {
+    border: none;
+    padding: 2rem 1.25rem;
+    border-bottom: 8px solid #f5f5f5;
+  }
+
+  .checkout-submit-fixed {
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+    background: white;
+    padding: 1.25rem;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
+    z-index: 100;
+    box-sizing: border-box;
+  }
+  
+  /* 確保表單欄位不溢出 */
+  .admin-form .form-group input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

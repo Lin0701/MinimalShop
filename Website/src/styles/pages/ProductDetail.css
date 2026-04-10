@@ -1,0 +1,149 @@
+.product-detail {
+  padding: var(--space-xl) 0;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--color-text-light);
+  margin-bottom: var(--space-lg);
+}
+
+.product-detail__grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 600px) 400px;
+  gap: 4rem;
+  justify-content: center;
+}
+
+/* Gallery Styles */
+.product-detail__gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.product-detail__main-image {
+  aspect-ratio: 3 / 4;
+  background-color: #fafafa;
+  overflow: hidden;
+}
+
+.product-detail__main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-detail__thumbnails {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scrollbar-width: none;
+}
+
+.product-detail__thumbnails::-webkit-scrollbar {
+  display: none;
+}
+
+.thumbnail {
+  width: 80px;
+  aspect-ratio: 3 / 4;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all var(--transition-fast);
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbnail.active {
+  border-color: var(--color-accent);
+  opacity: 1;
+}
+
+.product-detail__info {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-detail__name {
+  font-size: 2rem;
+  margin-bottom: var(--space-sm);
+}
+
+.product-detail__price {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-lg);
+}
+
+.option-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  padding: 0.6rem 1.5rem;
+  border: 1px solid var(--color-border);
+  font-size: 0.8rem;
+  background-color: white;
+}
+
+.chip.active {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: white;
+}
+
+.add-to-cart-btn {
+  background-color: var(--color-accent);
+  color: white;
+  padding: 1.25rem;
+  letter-spacing: 0.2em;
+  width: 100%;
+  margin-top: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .product-detail__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .product-detail__info {
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .product-detail {
+    padding: 0;
+  }
+  
+  .back-btn {
+    padding: 1.5rem;
+    margin-bottom: 0;
+  }
+
+  .product-detail__main-image {
+    aspect-ratio: 1 / 1;
+  }
+
+  .product-detail__name {
+    font-size: 1.5rem;
+  }
+  
+  .product-detail__thumbnails {
+    padding: 0 1rem 1rem;
+  }
+}

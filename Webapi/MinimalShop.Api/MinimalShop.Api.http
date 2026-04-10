@@ -1,0 +1,6 @@
+@MinimalShop.Api_HostAddress = http://localhost:5016
+
+GET {{MinimalShop.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
